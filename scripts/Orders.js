@@ -7,7 +7,7 @@ const orders = getOrders()
 
 
 // Function whose responsibility is to find the product for an order
-const findproduct = (order, allProducts) => {
+const findProduct = (order, allProducts) => {
     let orderProduct = null
 
     for (const product of allProducts) {
@@ -20,7 +20,7 @@ const findproduct = (order, allProducts) => {
 }
 
 // Function whose responsibility is to find the employee for an order
-const findemployee = (order, allEmployees) => {
+const findEmployee = (order, allEmployees) => {
     let orderEmployee = null
 
     for (const employee in allEmployees) {
@@ -38,9 +38,17 @@ export const Orders = () => {
 
     for (const order of orders) {
         const employee = findEmployee(order, employees)
-        const product = findProduct(order)
+        const product = findProduct(order, products)
 
-        html += `<li>${product.name} was sold by ${employee.name} on ${new Date(order.timestamp).toLocaleDateString()}</li>`
+        if (product && employee) {
+            html += `<li>${product.name} was sold by ${employee.name} on ${new Date(order.timestamp).toLocaleDateString()}</li>`
+        } else if (product) {
+            html += `<li>${product.name} was sold by an unknown employee on ${new Date(order.timestamp).toLocaleDateString()}</li>`
+        } else if (employee) {
+            html += `<li>An unknown product was sold by ${employee.name} on ${new Date(order.timestamp).toLocaleDateString()}</li>`
+        } else {
+            html += `<li>An unknown product was sold by an unknown employee on ${new Date(order.timestamp).toLocaleDateString()}</li>`
+        }
     }
 
     html += "</ul>"
